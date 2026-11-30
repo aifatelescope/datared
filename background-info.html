@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -731,7 +731,7 @@ The apparent magnitude is a statement about the flux that we observers (typicall
 m = -2.5 \log_{10}(f) + c,
 \]</div>
 <p>where <span class="math notranslate nohighlight">\(c\)</span> is a constant that calibrates the magnitude scale, often called zero point. The definition of this calibration varies with conventions and magnitude systems, and connecting your observations to a referential zero point can be a challenging task. In practice, the zero point determination often relies on the observation of standard sources whose apparent magnitudes are known from a reference catalogue. Note that for many applications (such as the analysis of exoplanet transit light curves), an accurate magnitude calibration is not even required, as we care only about <em>relative</em> photometry (i.e., differences in magnitudes).</p>
-<p>Indeed, <span class="math notranslate nohighlight">\(c\)</span> cancels out when forming a difference in magnitudes between two sources:</p>
+<p>Indeed, <span class="math notranslate nohighlight">\(c\)</span> cancels out when forming a difference in magnitudes between two sources of the same exposure (that is, notably, in the same filter):</p>
 <div class="math notranslate nohighlight">
 \[
 m_1 - m_2 = -2.5 \log_{10}\left(\frac{f_1}{f_2}\right).

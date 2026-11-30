@@ -32,7 +32,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -497,7 +497,7 @@ All that we’ll need from here on is the content of the <code class="docutils l
 </div>
 <p>Now we “merge” all these separate tables into a particular structure that will make the analysis easier:</p>
 <ul class="simple">
-<li><p>Measurements done with the same filter are stacked in “depth”, i.e., grouped in 2D-columns.</p></li>
+<li><p>Measurements done with the same filter are stacked in “depth”, i.e., grouped in 2D-columns (explained below).</p></li>
 <li><p>Finally all filters are stacked “horizontally”, i.e., as separate columns in one single table.</p></li>
 </ul>
 <div class="cell docutils container">
@@ -527,8 +527,8 @@ All that we’ll need from here on is the content of the <code class="docutils l
 </div>
 </div>
 </div>
-<p>Note how the filter name is now appended to the column names.
-These columns have two dimension: the first index identifies the source (i.e., star), and the second index runs over the different exposures.</p>
+<p>Note how the filter name is now appended to the column names.</p>
+<p>These columns now have two dimension: the <strong>first index</strong> identifies the source (i.e., star), and the <strong>second index</strong> runs over the different exposures.</p>
 <p>We now add two more columns: the sky position of each star, and while we are at it the separation between the star and the cluster center.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -588,7 +588,8 @@ This quick magnitude computation is clearly not optimal, in particular if the at
 <li><p>convert our instrumental magnitudes into apparent magnitudes (that is, “standardise” our observations)</p></li>
 <li><p>correct the absolute magnitudes of the stellar models by some appropriate distance and extinction, so that they can be compared to apparent magnitudes.</p></li>
 </ul>
-<p>In this section we will start by calibrating our magnitude measurements. We do this by matching some of the measured stars with a reference catalogue.</p>
+<p>In this section we will start by calibrating our magnitude measurements, i.e., the first point of the above. We do this by matching a few of our measured stars with a reference catalogue, based on their sky coordinates. This results in a <em>matched catalogue</em> containing for each of these stars both our instrumental magnitude and the apparent magnitude from the reference catalogue. By computing the difference between these two magnitudes, we can estimate the ``zero point’’ of our instrumental magnitudes, that is an additive calibration term converting our instrumental magnitudes to apparent magnitudes (see <a class="reference internal" href="background-info.html"><span class="std std-doc">Introduction</span></a>).</p>
+<p>This zero point estimation is done for each individual filter, exposure, and aperture radius.</p>
 <p>As a preparatory task, we compute instrumental magnitudes for each flux measurement, so that we can process each exposure individually.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -605,7 +606,7 @@ This quick magnitude computation is clearly not optimal, in particular if the at
 </div>
 <section id="matching-to-a-reference-catalogue">
 <h3>Matching to a reference catalogue<a class="headerlink" href="#matching-to-a-reference-catalogue" title="Link to this heading">#</a></h3>
-<p>We will make use the catalogue ATLAS-REFCAT2. This is an all-sky reference catalog compiling together several large surveys. In particular, among many other data, it contains <em>real</em> photometry in the SDSS filters g, r, and i for stars brighter than the 14th magnitude. Details about the catalogue can be found at <a class="reference external" href="https://archive.stsci.edu/hlsp/atlas-refcat2">https://archive.stsci.edu/hlsp/atlas-refcat2</a> .</p>
+<p>We will make use the catalogue ATLAS-REFCAT2. This is an all-sky reference catalog compiling together several large surveys. In particular, among many other data, it contains photometry in the SDSS filters g, r, and i for stars brighter than the 14th magnitude, based on actual observations in these filters. Details about the catalogue can be found at <a class="reference external" href="https://archive.stsci.edu/hlsp/atlas-refcat2">https://archive.stsci.edu/hlsp/atlas-refcat2</a> .</p>
 <p>We access this catalogue via a service called VizieR, a library of published astronomical catalogues.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
@@ -701,7 +702,7 @@ This quick magnitude computation is clearly not optimal, in particular if the at
 </div>
 </div>
 <p>And now we compute and apply a zero point correction for each filter, exposure, and aperture size.
-The zero points are computed using the matched catalogue, but then we apply them to our full catalogue, by adding new columns with calibrated apparent magnitudes.</p>
+The zero points are computed using the matched catalogue (i.e., using only a few relatively bright calibration stars), but then we apply them to our full catalogue, by adding new columns with calibrated apparent magnitudes.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">filter_name</span> <span class="ow">in</span> <span class="n">filter_names</span><span class="p">:</span>
